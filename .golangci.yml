@@ -3,6 +3,7 @@ linters:
   default: none
   enable:
     - copyloopvar
+    - depguard
     - durationcheck
     - errcheck
     - forcetypeassert
@@ -30,7 +31,16 @@ linters:
       - third_party$
       - builtin$
       - examples$
-settings:
+  settings:
+    depguard:
+      rules:
+        main:
+          list-mode: lax
+          files:
+            - $all
+          deny:
+            - pkg: golang.org/x/crypto/bcrypt
+              desc: bcrypt is not allowed; use pbkdf2 instead
     gosec:
       includes:
         # https://github.com/securego/gosec/blob/master/RULES.md
